@@ -1,0 +1,31 @@
+SUPPORT_AI_USE_LLM_PROVIDER=true
+SUPPORT_AI_LLM_PROVIDER=groq
+SUPPORT_AI_LLM_API_STYLE=auto
+SUPPORT_AI_LLM_API_KEY=YOUR_GROQ_KEY
+SUPPORT_AI_LLM_MODEL=llama-3.3-70b-versatile
+SUPPORT_AI_LLM_ENABLE_CLASSIFICATION=true
+SUPPORT_AI_LLM_ENABLE_GENERATION=true
+SUPPORT_AI_LLM_CACHE_ENABLED=true
+
+SUPPORT_AI_LLM_TIMEOUT_SECONDS=60
+SUPPORT_AI_LLM_TEMPERATURE=0.2
+SUPPORT_AI_LLM_MAX_TOKENS=1000
+
+$headers = @{
+  "Authorization" = "Bearer YOUR_GROQ_KEY"
+  "Content-Type" = "application/json"
+}
+
+$body = @{
+  model = "llama-3.3-70b-versatile"
+  messages = @(
+    @{ role = "user"; content = "Reply with exactly: groq_ok" }
+  )
+  temperature = 0
+} | ConvertTo-Json -Depth 5
+
+Invoke-RestMethod `
+  -Method Post `
+  -Uri "https://api.groq.com/openai/v1/chat/completions" `
+  -Headers $headers `
+  -Body $body
